@@ -1,0 +1,577 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+Loading gait file: /home/aiyer334/TBAI/src/tbai_ros/tbai_ros_deploy_go2/tbai_ros_deploy_go2_mpc/config/gait.info
+[0m[ INFO] [1796420307.126680092]: anymal_mpc_mode_schedule node is setting up ...[0m
+ #### 'list': {stance, trot, standing_trot, flying_trot, pace, standing_pace, dynamic_walk, static_walk, amble, lindyhop, skipping, pawup, go2_trot, }
+ #### 'stance.switchingTimes': {0, 0.5, }
+ #### 'stance.modeSequence': {STANCE, }
+ #### 'trot.switchingTimes': {0, 0.25, 0.5, }
+ #### 'trot.modeSequence': {LF_RH, RF_LH, }
+ #### 'standing_trot.switchingTimes': {0, 0.25, 0.3, 0.55, 0.6, }
+ #### 'standing_trot.modeSequence': {LF_RH, STANCE, RF_LH, STANCE, }
+ #### 'flying_trot.switchingTimes': {0, 0.22, 0.25, 0.47, 0.5, }
+ #### 'flying_trot.modeSequence': {LF_RH, FLY, RF_LH, FLY, }
+ #### 'pace.switchingTimes': {0, 0.28, 0.3, 0.58, 0.6, }
+ #### 'pace.modeSequence': {LF_LH, FLY, RF_RH, FLY, }
+ #### 'standing_pace.switchingTimes': {0, 0.3, 0.35, 0.65, 0.7, }
+ #### 'standing_pace.modeSequence': {LF_LH, STANCE, RF_RH, STANCE, }
+ #### 'dynamic_walk.switchingTimes': {0, 0.2, 0.3, 0.5, 0.7, 0.8, 1, }
+ #### 'dynamic_walk.modeSequence': {LF_RF_RH, RF_RH, RF_LH_RH, LF_RF_LH, LF_LH, LF_LH_RH, }
+ #### 'static_walk.switchingTimes': {0, 0.3, 0.6, 0.9, 1.2, }
+ #### 'static_walk.modeSequence': {LF_RF_RH, RF_LH_RH, LF_RF_LH, LF_LH_RH, }
+ #### 'amble.switchingTimes': {0, 0.15, 0.4, 0.55, 0.8, }
+ #### 'amble.modeSequence': {RF_LH, LF_LH, LF_RH, RF_RH, }
+ #### 'lindyhop.switchingTimes': {0, 0.35, 0.45, 0.8, 0.9, 1.125, 1.35, 1.7, 1.8, 2.025, 2.25, 2.6, 2.7, }
+ #### 'lindyhop.modeSequence': {LF_RH, STANCE, RF_LH, STANCE, LF_LH, RF_RH, LF_LH, STANCE, RF_RH, LF_LH, RF_RH, STANCE, }
+ #### 'skipping.switchingTimes': {0, 0.27, 0.3, 0.57, 0.6, 0.87, 0.9, 1.17, 1.2, }
+ #### 'skipping.modeSequence': {LF_RH, FLY, LF_RH, FLY, RF_LH, FLY, RF_LH, FLY, }
+ #### 'pawup.switchingTimes': {0, 2, }
+ #### 'pawup.modeSequence': {RF_LH_RH, }
+ #### 'go2_trot.switchingTimes': {0, 0.3, 0.6, }
+ #### 'go2_trot.modeSequence': {LF_RH, RF_LH, }
+[0m[ INFO] [1796420307.131541443]: anymal_mpc_mode_schedule command node is ready.[0m
+Enter the desired gait, for the list of available gait enter "list": 
+ #### Rollout Settings: 
+ #### =============================================================================
+ #### 'AbsTolODE'..........................................................1e-05
+ #### 'RelTolODE'..........................................................0.001
+ #### 'maxNumStepsPerSecond'...............................................10000
+ #### 'timeStep'...........................................................0.015
+ #### 'integratorType'.....................................................ODE45
+ #### 'checkNumericalStability'................................................0
+ #### 'reconstructInputTrajectory'.............................................1 (default)
+ #### 'rootFindingAlgorithm'...................................................0 (default)
+ #### 'maxSingleEventIterations'..............................................10 (default)
+ #### 'useTrajectorySpreadingController'.......................................0 (default)
+ #### =============================================================================
+
+ #### Robot Model Settings:
+ #### ==================================================
+ #### 'algorithm'............................................................SQP
+ #### 'phaseTransitionStanceTime'............................................0.4 (default)
+ #### 'recompileLibraries'.....................................................0
+ #### 'robotName'...................................................go2_backpack
+ #### 'autodiffLibraryFolder'......./home/aiyer334/TBAI/.ocs2_cache/go2_backpack
+ #### 'analyticalInverseKinematics'............................................1
+ #### 'frictionCoefficient'..................................................0.5
+ #### 'coneRegularization'....................................................25 (default)
+ #### 'gripperForce'...........................................................0
+ #### 'muFrictionCone'.......................................................0.1
+ #### 'deltaFrictionCone'......................................................5
+ #### 'muFootPlacement'......................................................0.1
+ #### 'deltaFootPlacement'..................................................0.01
+ #### 'muSdf'................................................................0.1
+ #### 'deltaSdf'...........................................................0.005
+ #### 'muJointsPosition'.....................................................0.1
+ #### 'deltaJointsPosition'.................................................0.01
+ #### 'muJointsVelocity'.....................................................0.1
+ #### 'deltaJointsVelocity'..................................................0.1
+ #### 'muJointsTorque'.........................................................1
+ #### 'deltaJointsTorque'......................................................1
+ joint lower limits: -1.0472 -1.5708 -2.7227 -1.0472 -1.5708 -2.7227 -1.0472 -0.5236 -2.7227 -1.0472 -0.5236 -2.7227
+ joint upper limits:   1.0472   3.4907 -0.83776   1.0472   3.4907 -0.83776   1.0472   4.5379 -0.83776   1.0472   4.5379 -0.83776
+ joint velocity limits: 7 7 7 7 7 7 7 7 7 7 7 7
+ joint torque limits:  23.7  23.7 45.43  23.7  23.7 45.43  23.7  23.7 45.43  23.7  23.7 45.43
+ #### ================================================ ####
+
+ #### Tacking Cost Weights:
+ #### ==================================================
+ #### 'roll'.................................................................100
+ #### 'pitch'................................................................300
+ #### 'yaw'..................................................................300
+ #### 'base_position_x'.....................................................1000
+ #### 'base_position_y'.....................................................1000
+ #### 'base_position_z'.....................................................1500
+ #### 'base_angular_vel_x'....................................................10
+ #### 'base_angular_vel_y'....................................................30
+ #### 'base_angular_vel_z'....................................................30
+ #### 'base_linear_vel_x'.....................................................15
+ #### 'base_linear_vel_y'.....................................................15
+ #### 'base_linear_vel_z'.....................................................30
+ #### 'joint_position_HAA'.....................................................2
+ #### 'joint_position_HFE'.....................................................2
+ #### 'joint_position_KFE'.....................................................1
+ #### 'foot_position_x'.......................................................20
+ #### 'foot_position_y'.......................................................20
+ #### 'foot_position_z'.......................................................20
+ #### 'joint_velocity_HAA'..................................................0.02
+ #### 'joint_velocity_HFE'..................................................0.02
+ #### 'joint_velocity_KFE'..................................................0.01
+ #### 'foot_velocity_x'.......................................................30
+ #### 'foot_velocity_y'.......................................................30
+ #### 'foot_velocity_z'.......................................................30
+ #### 'contact_force_x'....................................................0.001
+ #### 'contact_force_y'....................................................0.001
+ #### 'contact_force_z'....................................................0.001
+ #### ================================================ ####
+
+ #### Swing trajectory Settings:
+ #### ==================================================
+ #### 'liftOffVelocity'......................................................0.2
+ #### 'touchDownVelocity'...................................................-0.4
+ #### 'swingHeight'.........................................................0.11
+ #### 'errorGain'..............................................................0
+ #### 'swingTimeScale'......................................................0.15
+ #### 'sdfMidswingMargin'..................................................0.005
+ #### 'terrainMargin'..........................................................0
+ #### 'previousFootholdFactor'.............................................0.333
+ #### 'previousFootholdDeadzone'............................................0.05
+ #### 'previousFootholdTimeDeadzone'........................................0.25
+ #### 'invertedPendulumHeight'...............................................0.5 (default)
+ #### 'nominalLegExtension'.................................................0.55 (default)
+ #### 'legOverExtensionPenalty'................................................5 (default)
+ #### 'referenceExtensionAfterHorizon'.........................................1 (default)
+ #### 'maximumReferenceSampleTime'..........................................0.05 (default)
+ #### 'swingTrajectoryFromReference'...........................................0 (default)
+ #### ==================================================
+
+ #### terrain plane:
+ #### ==================================================
+ #### 'x'......................................................................0
+ #### 'y'......................................................................0
+ #### 'z'......................................................................0
+ #### 'roll'...................................................................0
+ #### 'pitch'..................................................................0
+ #### 'yaw'....................................................................0
+ #### ==================================================
+[16:38:27.231] [info] [central_controller] Setting changeControllerSubscriber callback function
+[16:38:27.231] [info] [central_controller] Init time: 0 | Fallback controller type: SIT
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_Precomputation_intermediateLinearOutputs/cppad_generated/go2_backpack_Precomputation_intermediateLinearOutputs_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_Precomputation_prejumpLinearOutputs/cppad_generated/go2_backpack_Precomputation_prejumpLinearOutputs_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_MotionTrackingCost/cppad_generated/go2_backpack_MotionTrackingCost_lib.so
+[33m[ WARN] [1796420307.235782538]: The root link base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_flow_map/cppad_generated/go2_backpack_dynamics_flow_map_lib.so
+[16:38:27.238] [info] [tbai_static] Controller state publishing is disabled
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_jump_map/cppad_generated/go2_backpack_dynamics_jump_map_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_guard_surfaces/cppad_generated/go2_backpack_dynamics_guard_surfaces_lib.so
+
+ #### Rollout Settings: 
+ #### =============================================================================
+ #### 'AbsTolODE'..........................................................1e-05
+ #### 'RelTolODE'..........................................................0.001
+ #### 'maxNumStepsPerSecond'...............................................10000
+ #### 'timeStep'...........................................................0.015
+ #### 'integratorType'.....................................................ODE45
+ #### 'checkNumericalStability'................................................0
+ #### 'reconstructInputTrajectory'.............................................1 (default)
+ #### 'rootFindingAlgorithm'...................................................0 (default)
+ #### 'maxSingleEventIterations'..............................................10 (default)
+ #### 'useTrajectorySpreadingController'.......................................0 (default)
+ #### =============================================================================
+
+ #### Robot Model Settings:
+ #### ==================================================
+ #### 'algorithm'............................................................SQP
+ #### 'phaseTransitionStanceTime'............................................0.4 (default)
+ #### 'recompileLibraries'.....................................................0
+ #### 'robotName'...................................................go2_backpack
+ #### 'autodiffLibraryFolder'......./home/aiyer334/TBAI/.ocs2_cache/go2_backpack
+ #### 'analyticalInverseKinematics'............................................1
+ #### 'frictionCoefficient'..................................................0.5
+ #### 'coneRegularization'....................................................25 (default)
+ #### 'gripperForce'...........................................................0
+ #### 'muFrictionCone'.......................................................0.1
+ #### 'deltaFrictionCone'......................................................5
+ #### 'muFootPlacement'......................................................0.1
+ #### 'deltaFootPlacement'..................................................0.01
+ #### 'muSdf'................................................................0.1
+ #### 'deltaSdf'...........................................................0.005
+ #### 'muJointsPosition'.....................................................0.1
+ #### 'deltaJointsPosition'.................................................0.01
+ #### 'muJointsVelocity'.....................................................0.1
+ #### 'deltaJointsVelocity'..................................................0.1
+ #### 'muJointsTorque'.........................................................1
+ #### 'deltaJointsTorque'......................................................1
+
+ #### MPC Settings:
+ #### =============================================================================
+ joint lower limits:  #### 'timeHorizon'............................................................1
+ #### 'solutionTimeWindow'....................................................-1-1.0472
+ -1.5708 -2.7227 #### 'coldStart' ..............................................................0-1.0472
+ -1.5708 #### 'debugPrint' .............................................................0-2.7227
+ -1.0472 #### 'mpcDesiredFrequency' ...................................................30-0.5236
+ -2.7227 #### 'mrtDesiredFrequency' ..................................................400-1.0472
+  #### =============================================================================-0.5236
+ -2.7227
+ joint upper limits:   1.0472   3.4907 -0.83776   1.0472   3.4907 -0.83776   1.0472   4.5379 -0.83776   1.0472   4.5379 -0.83776
+ joint velocity limits: [2026-12-04 16:38:27.245] [info] [MpcNode.cpp:49] Using SQP MPC
+7 7 7 7 7 7 7 7 7 7 7 7
+ joint torque limits:  23.7  23.7 45.43  23.7  23.7 45.43  23.7  23.7 45.43  23.7  23.7 45.43
+ #### ================================================ ####
+
+ #### Tacking Cost Weights:
+ #### ==================================================
+ #### 'roll'.................................................................100
+ #### 'pitch'................................................................300
+ #### 'yaw'..................................................................300
+ #### 'base_position_x'.....................................................1000
+ #### 'base_position_y'.....................................................1000
+ #### 'base_position_z'.....................................................1500
+ #### 'base_angular_vel_x'....................................................10
+ #### 'base_angular_vel_y'....................................................30
+ #### 'base_angular_vel_z'....................................................30
+ #### 'base_linear_vel_x'.....................................................15
+ #### 'base_linear_vel_y'.....................................................15
+ #### 'base_linear_vel_z'.....................................................30
+ #### 'joint_position_HAA'.....................................................2
+ #### 'joint_position_HFE'.....................................................2
+ #### 'joint_position_KFE'.....................................................1
+ #### 'foot_position_x'.......................................................20
+ #### 'foot_position_y'.......................................................20
+ #### 'foot_position_z'.......................................................20
+ #### 'joint_velocity_HAA'..................................................0.02
+ #### 'joint_velocity_HFE'..................................................0.02
+ #### 'joint_velocity_KFE'..................................................0.01
+ #### 'foot_velocity_x'.......................................................30
+ #### 'foot_velocity_y'.......................................................30
+ #### 'foot_velocity_z'.......................................................30
+ #### 'contact_force_x'....................................................0.001
+ #### 'contact_force_y'....................................................0.001
+ #### 'contact_force_z'....................................................0.001
+ #### ================================================ ####
+
+ #### Swing trajectory Settings:
+ #### ==================================================
+ #### 'liftOffVelocity'......................................................0.2
+ #### 'touchDownVelocity'...................................................-0.4
+ #### 'swingHeight'.........................................................0.11
+ #### 'errorGain'..............................................................0
+ #### 'swingTimeScale'......................................................0.15
+ #### 'sdfMidswingMargin'..................................................0.005
+ #### 'terrainMargin'..........................................................0
+ #### 'previousFootholdFactor'.............................................0.333
+ #### 'previousFootholdDeadzone'............................................0.05
+ #### 'previousFootholdTimeDeadzone'........................................0.25
+ #### 'invertedPendulumHeight'...............................................0.5 (default)
+ #### 'nominalLegExtension'.................................................0.55 (default)
+ #### 'legOverExtensionPenalty'................................................5 (default)
+ #### 'referenceExtensionAfterHorizon'.........................................1 (default)
+ #### 'maximumReferenceSampleTime'..........................................0.05 (default)
+ #### 'swingTrajectoryFromReference'...........................................0 (default)
+ #### ==================================================
+
+ #### terrain plane:
+ #### ==================================================
+ #### 'x'......................................................................0
+ #### 'y'......................................................................0
+ #### 'z'......................................................................0
+ #### 'roll'...................................................................0
+ #### 'pitch'..................................................................0
+ #### 'yaw'....................................................................0
+ #### ==================================================
+
+ #### Multiple-Shooting SQP Settings:
+ #### =============================================================================
+ #### 'sqpIteration'...........................................................1
+ #### 'deltaTol'..........................................................0.0001
+ #### 'alpha_decay'..........................................................0.5 (default)
+ #### 'alpha_min'.........................................................0.0001 (default)
+ #### 'gamma_c'............................................................1e-06 (default)
+ #### 'g_max'...............................................................0.01
+ #### 'g_min'..............................................................1e-06
+ #### 'armijoFactor'......................................................0.0001 (default)
+ #### 'costTol'...........................................................0.0001 (default)
+ #### 'dt'.................................................................0.015
+ #### 'useFeedbackPolicy'......................................................0
+ #### 'createValueFunction'....................................................0 (default)
+ #### 'integratorType'.......................................................RK2
+ #### 'inequalityConstraintMu'...............................................0.1
+ #### 'inequalityConstraintDelta'..............................................5
+ #### 'projectStateInputEqualityConstraints'...................................1
+ #### 'extractProjectionMultiplier'............................................0 (default)
+ #### 'printSolverStatus'......................................................0
+ #### 'printSolverStatistics'..................................................1
+ #### 'printLinesearch'........................................................0
+ #### 'enableLogging'..........................................................1 (default)
+ #### 'logSize'.............................................................1000 (default)
+ #### 'logFilePath'......../home/aiyer334/TBAI/.ocs2_cache/go2_backpack/sqp_log/
+ #### 'nThreads'...............................................................4
+ #### 'threadPriority'........................................................50
+
+ #### HPIPM Settings:
+ #### =============================================================================
+ #### 'mode'...................................................................1 (default)
+ #### 'iter_max'..............................................................30 (default)
+ #### 'alpha_min'..........................................................1e-12 (default)
+ #### 'mu0'...................................................................10 (default)
+ #### 'tol_stat'...........................................................1e-06 (default)
+ #### 'tol_eq'.............................................................1e-08 (default)
+ #### 'tol_ineq'...........................................................1e-08 (default)
+ #### 'tol_comp'...........................................................1e-08 (default)
+ #### 'reg_prim'...........................................................1e-12 (default)
+ #### 'warm_start'.............................................................0 (default)
+ #### 'pred_corr'..............................................................1 (default)
+ #### 'ric_alg'................................................................0 (default)
+ #### =============================================================================
+ #### =============================================================================
+WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_Precomputation_intermediateLinearOutputs/cppad_generated/go2_backpack_Precomputation_intermediateLinearOutputs_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_Precomputation_prejumpLinearOutputs/cppad_generated/go2_backpack_Precomputation_prejumpLinearOutputs_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_MotionTrackingCost/cppad_generated/go2_backpack_MotionTrackingCost_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_flow_map/cppad_generated/go2_backpack_dynamics_flow_map_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_jump_map/cppad_generated/go2_backpack_dynamics_jump_map_lib.so
+[CppAdInterface] Loading Shared Library: /home/aiyer334/TBAI/.ocs2_cache/go2_backpack/go2_backpack_dynamics_guard_surfaces/cppad_generated/go2_backpack_dynamics_guard_surfaces_lib.so
+[33m[ WARN] [1796420307.275017988]: The root link base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[0m[ INFO] [1796420307.284107638]: MRT node is setting up ...[0m
+[0m[ INFO] [1796420307.284912683]: Publishing MRT messages on a separate thread.[0m
+[0m[ INFO] [1796420307.284921777]: MRT node is ready.[0m
+[16:38:27.284] [info] [central_controller] Starting central controller loop
+[16:38:27.284] [info] [central_controller] Active controller found!
+[16:38:27.284] [info] [central_controller] Fallback controller: SIT
+[16:38:27.284] [info] [central_controller] Waiting for controllers to initialize
+[33m[ WARN] [1796420307.399329210]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400160841]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400179710]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400187948]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400195090]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400202017]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400209099]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400215828]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400222359]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400229318]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400236129]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400242725]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400249729]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400256347]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400262348]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400268842]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400275806]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400281819]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400290236]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400296317]: Skipping non-box collision: collision[0m
+[33m[ WARN] [1796420307.400301758]: Skipping non-box collision: collision[0m
+[WARN] [1796420307.473050, 0.000000]: wait_for_service(/anymal_d/controller_manager/load_controller): failed to contact, will keep trying
+[WARN] [1796420307.479197, 0.000000]: wait_for_service(/gazebo/spawn_urdf_model): failed to contact, will keep trying
+[INFO] [1796420308.349556403] [gazebo_ros_node]: ROS was initialized without arguments.
+[INFO] [1796420308.489621217] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[INFO] [1796420308.489987136] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[ERROR] [1796420308.503179, 610.008000]: Spawn service failed. Exiting.
+[31m[spawn_urdf-2] process has died [pid 3261445, exit code 1, cmd /home/aiyer334/TBAI/src/tbai_ros/.pixi/envs/all-gpu-free/lib/gazebo_ros/spawn_model -param robot_description -urdf -x -0.5 -y 7.5 -z 0.5 -model robot __name:=spawn_urdf __log:=/home/aiyer334/.ros/log/d5cfb51a-ee85-11f1-8df8-c45ab1cf0b18/spawn_urdf-2.log].
+log file: /home/aiyer334/.ros/log/d5cfb51a-ee85-11f1-8df8-c45ab1cf0b18/spawn_urdf-2*.log[0m
+[0m[ INFO] [1796420307.975320435]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[ INFO] [1796420307.976218343]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[ INFO] [1796420308.323296526]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[ INFO] [1796420308.333833505]: Physics dynamic reconfigure ready.[0m
+[0m[ INFO] [1796420309.307636651, 610.008000000]: Camera Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[ INFO] [1796420309.309543333, 610.008000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[1900-01-00 00:00:00.312] [info] [ContactSensor.cpp:37] Loading ContactSensor plugin. Publishing on topic /lf_foot_contact
+[1900-01-00 00:00:00.312] [info] [ContactSensor.cpp:43] Loaded ContactSensor plugin. Update rate: 200 Hz
+[1900-01-00 00:00:00.542] [info] [ContactSensor.cpp:37] Loading ContactSensor plugin. Publishing on topic /lh_foot_contact
+[1900-01-00 00:00:00.542] [info] [ContactSensor.cpp:43] Loaded ContactSensor plugin. Update rate: 200 Hz
+[1900-01-00 00:00:00.543] [info] [ContactSensor.cpp:37] Loading ContactSensor plugin. Publishing on topic /rf_foot_contact
+[1900-01-00 00:00:00.543] [info] [ContactSensor.cpp:43] Loaded ContactSensor plugin. Update rate: 200 Hz
+[1900-01-00 00:00:00.544] [info] [ContactSensor.cpp:37] Loading ContactSensor plugin. Publishing on topic /rh_foot_contact
+[1900-01-00 00:00:00.545] [info] [ContactSensor.cpp:43] Loaded ContactSensor plugin. Update rate: 200 Hz
+[0m[ INFO] [1796420310.592064707, 610.008000000]: Loading gazebo_ros_control plugin[0m
+[0m[ INFO] [1796420310.592098786, 610.008000000]: Starting gazebo_ros_control plugin in namespace: /anymal_d[0m
+[0m[ INFO] [1796420310.592445829, 610.008000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.[0m
+[0m[ INFO] [1796420310.704029425, 610.008000000]: Loaded gazebo_ros_control.[0m
+[1900-01-00 00:00:00.705] [info] [StatePublisher.cpp:22] Loading StatePublisher plugin
+[1900-01-00 00:00:00.706] [info] [StatePublisher.cpp:42] Base link base found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LF_HAA found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LF_HFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LF_KFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LH_HAA found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LH_HFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint LH_KFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RF_HAA found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RF_HFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RF_KFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RH_HAA found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RH_HFE found: true
+[1900-01-00 00:00:00.707] [info] [StatePublisher.cpp:49] Joint RH_KFE found: true
+[1900-01-00 00:00:00.710] [info] [StatePublisher.cpp:66] Loaded StatePublisher plugin
+[1900-01-00 00:00:00.711] [info] [RobotStatePublisher.cpp:22] Loading RobotStatePublisher plugin
+[1900-01-00 00:00:00.712] [info] [RobotStatePublisher.cpp:26] Muse state publisher disabled.
+[1900-01-00 00:00:00.806] [info] [JointController.cpp:21] Loading 12 joint controllers for joints ["LF_HAA", "LF_HFE", "LF_KFE", "LH_HAA", "LH_HFE", "LH_KFE", "RF_HAA", "RF_HFE", "RF_KFE", "RH_HAA", "RH_HFE", "RH_KFE"]
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LF_HAA' with limits [-1.0472, 1.0472] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LF_HFE' with limits [-1.5708, 3.4907] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LF_KFE' with limits [-2.7227, -0.83776] and effort limit 45.43
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LH_HAA' with limits [-1.0472, 1.0472] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LH_HFE' with limits [-0.5236, 4.5379] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'LH_KFE' with limits [-2.7227, -0.83776] and effort limit 45.43
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RF_HAA' with limits [-1.0472, 1.0472] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RF_HFE' with limits [-1.5708, 3.4907] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RF_KFE' with limits [-2.7227, -0.83776] and effort limit 45.43
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RH_HAA' with limits [-1.0472, 1.0472] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RH_HFE' with limits [-0.5236, 4.5379] and effort limit 23.7
+[1900-01-00 00:00:00.811] [info] [JointController.cpp:58] Loaded joint 'RH_KFE' with limits [-2.7227, -0.83776] and effort limit 45.43
+[1900-01-00 00:00:00.812] [info] [JointController.cpp:64] Subscribing to anymal_d/command for joint commands
+[0m[ INFO] [1796420310.764986365, 610.059000000]: [StateSubscriber] Waiting for state message...[0m
+[16:38:31.068] [info] [central_controller] All controllers initialized
+[16:38:31.068] [info] [central_controller] Active controller: StaticController | Rate: 50 Hz
+[16:38:31.068] [info] [central_controller] Starting! Current time: 610.359
+[16:38:31.068] [info] [tbai_static] Disabling state estimator
+[16:38:31.068] [info] [tbai_static] Interpolating from: -0.00116432     1.11096    -2.70922   -0.122023     1.10338    -2.71897   -0.012098     1.14067    -2.72645 -0.00131609     1.06821    -2.69367
+[16:38:31.068] [info] [tbai_static] Interpolating to:     0  1.36 -2.55     0  1.36 -2.55     0  1.36 -2.55     0  1.36 -2.55
+[16:38:31.068] [info] [tbai_static] Interpolating time: 1.8
+[16:38:31.088] [info] [central_controller] Loop duration: 188 us, Sleep duration: 19017 us, Sleep time percentage: 99.02108825826608 % Current controller running: StaticController
+[16:38:36.119] [info] [tbai_static] Disabling state estimator
+[16:38:36.119] [info] [tbai_static] Interpolating from:   0.0134997      1.3763    -2.63989  -0.0289087     1.32165    -2.68048 -0.00803013     1.38753    -2.63746   0.0230282     1.33297    -2.67353
+[16:38:36.119] [info] [tbai_static] Interpolating to:      0  0.806 -1.802      0  0.996 -1.802      0  0.806 -1.802      0  0.996 -1.802
+[16:38:36.120] [info] [tbai_static] Interpolating time: 1.8
+[16:38:36.120] [info] [central_controller] Controller changed to STAND, loop rate: 50 Hz
+[16:38:37.920] [info] [tbai_static] Enabling state estimator
+[16:38:41.105] [info] [central_controller] Loop duration: 26 us, Sleep duration: 19061 us, Sleep time percentage: 99.86378163147693 % Current controller running: StaticController
+[0m[ INFO] [1796420307.274128284]: MPC node is setting up ...[0m
+[0m[ INFO] [1796420307.275625293]: Publishing SLQ-MPC messages on a separate thread.[0m
+[0m[ INFO] [1796420307.275635247]: MPC node is ready.[0m
+[0m[ INFO] [1796420307.275638844]: Start spinning now ...[0m
+
+#####################################################
+#####################################################
+#################  MPC is reset.  ###################
+#####################################################
+#####################################################
+[0m[ INFO] [1796420321.106952860, 617.380000000]: MPC node has been reset.[0m
+[16:38:41.106] [info] [mpc_controller] Waiting for initial policy...
+[16:38:41.206] [info] [mpc_controller] Waiting for initial policy...
+[16:38:41.307] [info] [mpc_controller] Initial policy received.
+[16:38:41.307] [info] [central_controller] Controller changed to WBC, loop rate: 400 Hz
+[16:38:41.307] [info] [mpc_controller] Publishing reference
+Gait command: go2_trot
+[GaitReceiver]: Setting new gait after time 619.632
+[GaitReceiver]: Duration:       0.6
+Event phases:  {0.5}
+Mode sequence: {9, 6}
+
+[16:38:46.318] [info] [mpc_controller] Publishing reference
+[16:38:51.106] [info] [central_controller] Loop duration: 267 us, Sleep duration: 1785 us, Sleep time percentage: 86.98830409356725 % Current controller running: MpcController
+[16:38:51.327] [info] [mpc_controller] Publishing reference
+[16:38:56.332] [info] [mpc_controller] Publishing reference
+[16:39:01.106] [info] [central_controller] Loop duration: 170 us, Sleep duration: 1783 us, Sleep time percentage: 91.29544290834613 % Current controller running: MpcController
+[16:39:01.339] [info] [mpc_controller] Publishing reference
+[16:39:06.346] [info] [mpc_controller] Publishing reference
+[16:39:11.106] [info] [central_controller] Loop duration: 120 us, Sleep duration: 3016 us, Sleep time percentage: 96.1734693877551 % Current controller running: MpcController
+[16:39:11.351] [info] [mpc_controller] Publishing reference
+[INFO] [1796420353.387382052] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+terminate called without an active exception
+[0m[ INFO] [1796420307.400564470]: Published 7 terrain boxes in odom[0m
+[16:39:13.569] [info] [central_controller] Central controller loop stopped.
+terminate called without an active exception
+[0m[ INFO] [1796420307.174099635]: rviz version 1.14.20[0m
+[0m[ INFO] [1796420307.174116705]: compiled against Qt version 5.15.8[0m
+[0m[ INFO] [1796420307.174121204]: compiled against OGRE version 1.10.12 (Xalafu)[0m
+[0m[ INFO] [1796420307.196543420]: Forcing OpenGl version 0.[0m
+[0m[ INFO] [1796420307.569324173]: Stereo is NOT SUPPORTED[0m
+[0m[ INFO] [1796420307.569347935]: OpenGL device: Mesa Intel(R) UHD Graphics 770 (ADL-S GT1)[0m
+[0m[ INFO] [1796420307.569353976]: OpenGl version: 4.6 (GLSL 4.6) limited to GLSL 1.4 on Mesa system.[0m
+
+########################################################################
+The benchmarking is computed over 918 iterations. 
+SQP Benchmarking	   :	Average time [ms]   (% of total runtime)
+	LQ Approximation   :	1.70371 [ms] 		(62.5939%)
+	Solve QP           :	0.777245 [ms] 		(28.5558%)
+	Linesearch         :	0.200424 [ms] 		(7.36352%)
+	Compute Controller :	0.0404668 [ms] 		(1.48674%)
+
+[SqpSolver] Log written to '/home/aiyer334/TBAI/.ocs2_cache/go2_backpack/sqp_log/log_Fri_Dec__4_16:39:13_2026.txt'
+[SegmentedPlanesTerrainModelRos] Benchmarking terrain Callback
+	Statistics computed over 706 iterations. 
+	Average time [ms] 10.3611
+	Maximum time [ms] 25.9691
+[31m[anymal_d/controller_spawner-3] escalating to SIGTERM[0m
+[31m[gazebo-1] escalating to SIGTERM[0m
+[INFO] [1796420355.391103268] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[31m[anymal_d/controller_spawner-3] escalating to SIGKILL[0m
+[31mShutdown errors:
+ * process[anymal_d/controller_spawner-3, pid 3261447]: required SIGKILL. May still be running.[0m
+... logging to /home/aiyer334/.ros/log/d5cfb51a-ee85-11f1-8df8-c45ab1cf0b18/roslaunch-MEL05336D.me.gatech.edu-3261381.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/aiyer334/TBAI/src/tbai_ros/tbai_ros_mpc/launch/go2_perceptive.launch
+[1mstarted roslaunch server http://127.0.0.1:38601/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /anymal_d/joint_controller/joints: ['LF_HAA', 'LF_HF...
+ * /anymal_d/joint_controller/type: tbai_ros_gazebo/J...
+ * /base_name: base
+ * /change_controller_topic: anymal_d/change_c...
+ * /command_topic: anymal_d/command
+ * /contact_topics: ['/lf_foot_contac...
+ * /controller_config_file: /home/aiyer334/TB...
+ * /estimator_type: ground_truth
+ * /frame_declaration_file: /home/aiyer334/TB...
+ * /gait_command_file: /home/aiyer334/TB...
+ * /gazebo/contact_sensor/enabled: True
+ * /gazebo/contact_sensor/update_rate: 200
+ * /gazebo/enable_ros_network: True
+ * /gazebo/ground_truth_state_publisher/enabled: True
+ * /gazebo/ground_truth_state_publisher/update_rate: 400
+ * /gazebo/muse_state_publisher/enabled: False
+ * /gazebo/muse_state_publisher/update_rate: 200
+ * /joint_names: ['LF_HAA', 'LF_HF...
+ * /mpc_controller/reference_trajectory/blind: False
+ * /mpc_controller/reference_trajectory/observation_topic: /anymal_mpc_obser...
+ * /mpc_controller/reference_trajectory/reference_topic: /anymal_mpc_target
+ * /mpc_controller/reference_trajectory/terrain_topic: /convex_plane_dec...
+ * /mpc_controller/reference_trajectory/traj_dt: 0.1
+ * /mpc_controller/reference_trajectory/traj_knots: 10
+ * /mpc_controller/wbc_type: sqp
+ * /reference_generator/joystick/ramped_velocity: 5.0
+ * /reference_generator/joystick/topic: joy
+ * /reference_generator/joystick/x_index: 1
+ * /reference_generator/joystick/x_scale: 1.0
+ * /reference_generator/joystick/y_index: 0
+ * /reference_generator/joystick/y_scale: 0.5
+ * /reference_generator/joystick/yaw_index: 3
+ * /reference_generator/joystick/yaw_scale: 0.5
+ * /reference_generator/twist/topic: cmd_vel
+ * /reference_generator/type: twist
+ * /robot_description: <?xml version="1....
+ * /robot_name: go2
+ * /rosdistro: noetic
+ * /rosversion: 1.16.0
+ * /sqp_settings_file: /home/aiyer334/TB...
+ * /state_topic: anymal_d/state
+ * /static_controller/interpolation_time: 1.8
+ * /static_controller/kd: 0.5
+ * /static_controller/kp: 90
+ * /static_controller/rate: 50
+ * /static_controller/sit_controller/joint_angles: [0.0, 1.36, -2.55...
+ * /static_controller/stand_controller/joint_angles: [0.0, 0.806, -1.8...
+ * /target_command_config_file: /home/aiyer334/TB...
+ * /task_settings_file: /home/aiyer334/TB...
+ * /tbai_config_path: /home/aiyer334/TB...
+ * /terrain_publisher/frame_id: odom
+ * /terrain_publisher/world_file: /home/aiyer334/TB...
+ * /use_sim_time: True
+
+NODES
+  /
+    anymal_mpc_node (tbai_ros_mpc/anymal_mpc_node)
+    gazebo (gazebo_ros/gzserver)
+    go2_gait_node (tbai_ros_deploy_go2_mpc/go2_gait_node)
+    rviz (rviz/rviz)
+    simple_perceptive (tbai_ros_mpc/simple_perceptive)
+    spawn_urdf (gazebo_ros/spawn_model)
+    terrain_publisher (tbai_ros_gazebo/terrain_publisher)
+  /anymal_d/
+    controller_spawner (controller_manager/spawner)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/aiyer334/TBAI/src/tbai_ros/tbai_ros_mpc/launch/go2_perceptive.launch http://localhost:11311
+[1mprocess[gazebo-1]: started with pid [3261443][0m
+[1mprocess[spawn_urdf-2]: started with pid [3261445][0m
+[1mprocess[anymal_d/controller_spawner-3]: started with pid [3261447][0m
+[1mprocess[terrain_publisher-4]: started with pid [3261450][0m
+[1mprocess[simple_perceptive-5]: started with pid [3261451][0m
+[1mprocess[anymal_mpc_node-6]: started with pid [3261452][0m
+[1mprocess[go2_gait_node-7]: started with pid [3261453][0m
+[1mprocess[rviz-8]: started with pid [3261454][0m
+[rviz-8] killing on exit
+[go2_gait_node-7] killing on exit
+[anymal_mpc_node-6] killing on exit
+[simple_perceptive-5] killing on exit
+[terrain_publisher-4] killing on exit
+[anymal_d/controller_spawner-3] killing on exit
+[gazebo-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+[INFO] [1796420358.372045982] [rclcpp]: signal_handler(SIGINT/SIGTERM)

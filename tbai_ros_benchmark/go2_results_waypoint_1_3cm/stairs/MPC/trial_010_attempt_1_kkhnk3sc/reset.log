@@ -1,0 +1,7 @@
+Setting up for stairs environment
+
+success: True
+status_message: "SetModelState: set model state done"
+success: True
+status_message: "SetModelConfiguration: success"
+

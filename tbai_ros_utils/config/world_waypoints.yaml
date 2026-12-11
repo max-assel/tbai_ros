@@ -1,0 +1,80 @@
+# Intermediate BODY targets [x, y] in the Gazebo world / simulation odom frame.
+# The generator appends its existing final global goal; do not repeat it here.
+# Routes use the collision geometry, saved model poses, and scales in
+# tbai_ros_gazebo/launch/worlds/<world>/<world>.world. These are supplied routes,
+# not online navigation plans or guaranteed feasible sequences of foot contacts.
+# Checkpoints are on course surfaces or approach/exit ground. Sparse crossings
+# use landing checkpoints rather than body targets over individual gaps; the
+# straight segments between checkpoints can still pass over gaps.
+# A small switching radius limits corner cutting near narrow terrain.
+waypoint_tolerance: 0.10
+
+waypoint_routes:
+  # Beam: x in [-1, 1], y in [-0.25, 0.25]. Align before entering.
+  balance_beam:
+    - [-1.40, 0.00]
+    - [-0.70, 0.00]
+    - [0.70, 0.00]
+    - [1.40, 0.00]
+
+  # 0.3 m blocks fill x,y in approximately [-0.15, 2.85].
+  # Keep the torso between the rows at y=1.2 and y=1.5.
+  pegboard:
+    - [-0.50, 1.40]
+    - [0.60, 1.40]
+    - [1.80, 1.40]
+    - [3.10, 1.40]
+
+  # Incline: x about [-1.486, 1.486]; upper platform starts at x=1.477.
+  ramp_10:
+    - [-1.80, 0.00]
+    - [-0.75, 0.00]
+    - [0.75, 0.00]
+    - [1.90, 0.00]
+
+  # Travel toward negative x. The connector at x about [-5.89, -4.50]
+  # is only 0.374 m wide and centered on y=0.494. The exit shifts to y=0.36.
+  ramped_balance_beam:
+    - [-1.40, 0.50]
+    - [-4.20, 0.49]
+    - [-5.20, 0.49]
+    - [-6.40, 0.36]
+
+  # Keep y=7.50, with targets on approach ground and the two broad landings.
+  # Omit checkpoints inside the cylinder field: the former x=-4.85 and -5.65
+  # targets lie over gaps/below the support tops. Feet still choose the stones
+  # while the body travels directly between the landing targets.
+  ramped_stepping_stones:
+    - [-1.40, 7.50]
+    - [-4.00, 7.50]
+    - [-6.35, 7.50]
+
+  # Perturbed blocks span approximately x,y in [-0.28, 2.94].
+  # Cross the interior rather than following the irregular outer boundary.
+  rubble:
+    - [-0.60, 1.40]
+    - [0.60, 1.40]
+    - [1.80, 1.40]
+    - [3.20, 1.40]
+
+  # Two strips: x in [-1,1], y in [0.35,0.65] or [-0.65,-0.35].
+  # Keep y=0 with checkpoints only on solid approach/exit ground. The centered
+  # crossing deliberately straddles the gap, but no checkpoint is above it.
+  side_stones:
+    - [-1.60, 0.00]
+    - [1.55, 0.00]
+
+  # Random 0.15 m support cells cover x in [-1.5,1.5]. Retain y=1.40 but put
+  # checkpoints only on solid approach/exit ground. The former x=-0.05 target
+  # was above a hole; x=-0.75 and 0.75 were on cell edges, with nearby gaps
+  # inside the switching radius. Feet must still choose the support cells.
+  sparse_stones:
+    - [-1.80, 1.40]
+    - [1.75, 1.40]
+
+  # Treads span x about [-0.1,1.9]; top platform spans [1.9,4.9].
+  stairs:
+    - [-0.50, 0.00]
+    - [0.60, 0.00]
+    - [1.40, 0.00]
+    - [2.30, 0.00]

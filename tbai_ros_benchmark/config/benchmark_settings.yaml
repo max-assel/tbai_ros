@@ -1,12 +1,13 @@
 robot: anymal_d
-worlds: [ramped_stepping_stones]
+worlds: [balance_beam, pegboard, ramped_balance_beam, ramped_stepping_stones, rubble, side_stones, sparse_stones, stairs, ramp_10]
 # other worlds: balance_beam, pegboard, ramped_balance_beam, ramped_stepping_stones, rubble, side_stones, sparse_stones, stairs, ramp_10
-controllers: [DTC]
-repetitions: 2
+controllers: [MPC, DTC, RL]
+repetitions: 10
 
 gazebo_gui: false
 rviz: true
-record_rosbag: true
+record_rosbag: false
+use_waypoints: true  # false reproduces direct commands toward the final goal.
 
 scripts: 
   reset: /home/aiyer334/TBAI/src/tbai_ros/tbai_ros_gazebo/reset_gazebo.sh
@@ -16,7 +17,7 @@ activation_timeout_wall_sec: 30
 startup_timeout_sec: 120
 timeout_sim_sec: 60
 timeout_wall_sec: 180
-output_dir: ../results_test
+output_dir: ../results_waypoint_6cm_go2_2
 
 execution:
   continue_after: [success, failure, timeout]
@@ -207,10 +208,10 @@ world_settings:
       course_boundary:
         <<: *boundary_defaults
         terrain_entry_x_m: -1.0
-        # Actual side strips; the central gap is outside the terrain.
+        # Allowed BODY corridor across both strips, including the central gap.
+        # TrialMonitor checks base XY, not foot positions: straddling is valid.
         polygons_m:
-          - [[-1.0, -0.65], [1.0, -0.65], [1.0, -0.35], [-1.0, -0.35]]
-          - [[-1.0, 0.35], [1.0, 0.35], [1.0, 0.65], [-1.0, 0.65]]
+          - [[-1.0, -0.65], [1.0, -0.65], [1.0, 0.65], [-1.0, 0.65]]
           - [[-51.0, -25.0], [-1.0, -25.0], [-1.0, 25.0], [-51.0, 25.0]]
           - [[1.0, -25.0], [51.0, -25.0], [51.0, 25.0], [1.0, 25.0]]
       no_progress:

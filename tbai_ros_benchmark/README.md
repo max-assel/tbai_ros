@@ -38,6 +38,15 @@ Each attempt writes process logs, `recording.bag` if enabled, and `result.json` 
 `output_dir`. 
 
 
+For manual experiments, use:
+
+```bash
+bash src/tbai_ros/tbai_ros_gazebo/run_experiment.sh balance_beam MPC
+bash src/tbai_ros/tbai_ros_gazebo/run_experiment.sh balance_beam MPC --direct-goal
+```
+
+
+
 Recovery events are posture-based estimates confirmed by resumed progress. A sample exceeding the roll or pitch threshold arms a recovery candidate immediately. Leaving the configured terrain footprint for 0.5 simulation seconds produces `status: failure` with `reason: fell_off_terrain`. This check is armed only after the base crosses `terrain_entry_x_m` toward the goal.
 
 

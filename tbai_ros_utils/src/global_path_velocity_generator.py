@@ -2,6 +2,7 @@
 
 import rospy
 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
 from tbai_ros_msgs.msg import RbdState
 import numpy as np
 
@@ -42,12 +43,37 @@ class GlobalPathVelocityGenerator:
             self.vel_offset = [0.0, 0.0, -0.05]
         else:
             self.vel_offset = [0.0, 0.0, 0.0]
+        # The runner loads the map-specific routes from config/world_waypoints.yaml.
+        # Direct rosrun callers can still supply a private ~waypoints list.
+        if not rospy.get_param("~use_waypoints", True):
+            waypoints = []
+        elif rospy.has_param("~waypoint_routes"):
+            routes = rospy.get_param("~waypoint_routes")
+            waypoints = routes[self.world_name]
+        else:
+            waypoints = rospy.get_param("~waypoints", [])
 
-        self.state_subscriber = rospy.Subscriber("anymal_d/state", RbdState, self.state_callback)
-        self.velocity_publisher = rospy.Publisher("cmd_vel", Twist, queue_size=10)
+        self.targets = []
+        for point in waypoints:
+            xy = np.asarray(point, dtype=float)
+            self.targets.append(xy)
+
+        self.targets.append(np.asarray(self.global_goal[:2], dtype=float))
+        self.target_index = 0
+
+        self.waypoint_tolerance = float(rospy.get_param("~waypoint_tolerance", 0.15))
 
         self.latest_state = None
+        self.state_subscriber = rospy.Subscriber("anymal_d/state", RbdState, self.state_callback)
+        self.velocity_publisher = rospy.Publisher("cmd_vel", Twist, queue_size=10)
+        self.target_publisher = rospy.Publisher("~waypoint_target", String, queue_size=1, latch=True)
+        self.publish_target()
 
+    def publish_target(self):
+        x, y = self.targets[self.target_index]
+        label = ("final goal" if self.target_index == len(self.targets) - 1
+                 else f"waypoint {self.target_index + 1}/{len(self.targets) - 1}")
+        self.target_publisher.publish(String(data=f"Traveling to {label}: x={x:.2f}, y={y:.2f}"))
 
     def state_callback(self, msg):
         self.latest_state = msg
@@ -66,23 +92,33 @@ class GlobalPathVelocityGenerator:
 
         rospy.loginfo(f"Current Position: {current_position}")
 
-        rbt_to_goal_pos_odom_frame = np.array(self.global_goal) - np.array(current_position)
+        current_xy = np.asarray(current_position[:2], dtype=float)
 
-        rospy.loginfo(f"Global Goal: {self.global_goal}")
+        while True:
+            target_xy = self.targets[self.target_index]
+            delta_xy = target_xy - current_xy
+            distance = np.linalg.norm(delta_xy)
 
-        # Normalize direction vector
-        norm = np.linalg.norm(rbt_to_goal_pos_odom_frame[0:2]) # Only consider x and y for norm, Z we can assume is fine
+            final_target = self.target_index == len(self.targets) - 1
+            tolerance = 0.25 if final_target else self.waypoint_tolerance
 
-        if (norm < 0.25):
-            rospy.loginfo("Goal reached or very close to goal. Stopping.")
-            velocity_command = Twist()
-            velocity_command.linear.x = 0.0
-            velocity_command.linear.y = 0.0
-            velocity_command.angular.z = 0.0
-            self.velocity_publisher.publish(velocity_command)
-            return
+            if distance >= tolerance:
+                break
 
-        rbt_to_goal_dir_odom_frame = rbt_to_goal_pos_odom_frame / norm
+            if final_target:
+                self.velocity_publisher.publish(Twist())
+                return
+
+            self.target_index += 1
+            self.publish_target()
+            rospy.loginfo(
+                "Advancing to target %d/%d",
+                self.target_index + 1,
+                len(self.targets),
+            )
+
+        rbt_to_goal_pos_odom_frame = delta_xy
+        rbt_to_goal_dir_odom_frame = delta_xy / distance
 
         rospy.loginfo(f"Robot to Goal: {rbt_to_goal_pos_odom_frame}")
 

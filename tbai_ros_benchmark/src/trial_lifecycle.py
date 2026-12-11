@@ -79,7 +79,8 @@ class TrialLifecycle:
         "record": ["rosbag", "record", "-O",
                     str(self.attempt_dir / "recording.bag"),
                     *self.config.get("record_topics", [])],
-        "run": ["bash", "-e", self.config["scripts"]["run"], self.world, self.controller, "--no-controller"],
+        "run": ["bash", "-e", self.config["scripts"]["run"], self.world, self.controller, "--no-controller",
+                *([] if self.config.get("use_waypoints", True) else ["--direct-goal"])],
         }
     
     def on_state(self, msg):
@@ -422,6 +423,10 @@ class TrialLifecycle:
             self.motion_origin = self.latest[1]
             self.activate_controller()
             self.stage = "run_script"
+            self.subscribers.append(rospy.Subscriber(
+                "/global_path_velocity_generator/waypoint_target", String,
+                lambda msg: print(f"  {msg.data}", flush=True), queue_size=10,
+            ))
             self.start("run", plan["run"])
             self.stage = "monitor"
             result = self.monitor_until_finished()
